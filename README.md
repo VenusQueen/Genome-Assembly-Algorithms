@@ -9,7 +9,7 @@ This coursework portfolio explores sequence reconstruction through two computati
 ## Methods
 
 - [De Bruijn graph construction](src/build_adjacency_list.py): represent each k-mer as an edge between its length-(k−1) prefix and suffix; remove duplicate edges.
-- [FASTG conversion](src/adjacency_to_fastg.py): serialize the adjacency representation for graph visualization. Coverage is a placeholder of 1.0, not measured read depth. The original orientation convention is retained and requires validation for general FASTG use.
+- [FASTG conversion](src/adjacency_to_fastg.py): serialize the adjacency representation for graph visualization. Coverage is a placeholder of 1.0, not measured read depth. Forward edges are written without strand suffixes; reverse-complement records contain reversed edges with apostrophe suffixes. External Bandage compatibility remains to be checked.
 - [Greedy superstring assembly](src/shortestSS.py): remove contained sequences and iteratively merge the pair with the longest suffix–prefix overlap. This is a heuristic, not a guarantee of the globally shortest superstring.
 
 ## Reproduce the examples
@@ -27,7 +27,7 @@ The examples are synthetic, prepared for this portfolio. Open the FASTG output w
 
 ## Implementation notes
 
-The scripts are adapted from my coursework files for this portfolio. The superstring implementation now handles empty inputs and uses deterministic ordering; the accompanying tests were added during portfolio preparation and have not yet been executed against this repository. The original assignment output files and screenshot are not included in this release. Graph construction assumes equal-length k-mers and does not preserve abundance. These educational algorithms are not production genome assemblers.
+The scripts are adapted from my coursework files for this portfolio. The superstring implementation now handles empty inputs and uses deterministic ordering; the accompanying ten regression tests cover assembly, input validation and strand-aware serialization. Test execution is tracked separately. The original assignment output files and screenshot are not included in this release. Graph construction assumes equal-length k-mers and does not preserve abundance. These educational algorithms are not production genome assemblers.
 
 ## Academic portfolio
 
