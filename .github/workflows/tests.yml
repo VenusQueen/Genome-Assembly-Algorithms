@@ -1,0 +1,17 @@
+name: Python tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: |
+          python src/build_adjacency_list.py examples/kmers.txt /tmp/edges.txt
+          python src/adjacency_to_fastg.py /tmp/edges.txt /tmp/graph.fastg
+          python src/shortestSS.py examples/reads.fasta /tmp/assembled.fasta
